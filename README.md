@@ -22,7 +22,15 @@ vale sync
 vale .
 ```
 
-`vale sync` writes to the `.vale` directory, so add it to `.gitignore`.
+`vale sync` writes to the `.vale` directory, so add it to `.gitignore`. A
+project that keeps a [vocabulary](#vocabulary) there ignores the rest:
+
+```gitignore
+/.vale/*
+!/.vale/config/
+/.vale/config/*
+!/.vale/config/vocabularies/
+```
 
 To pin a release, replace `latest/download` in the URL with `download/<tag>`.
 
@@ -35,13 +43,25 @@ turns one rule off:
 Plain.Semicolon = NO
 ```
 
+## Vocabulary
+
+The package turns on Vale's spelling check without a word list, so Vale flags
+the technical terms of a project until the project accepts them. Name a
+vocabulary in the `.vale.ini` of the project:
+
+```ini
+Vocab = Project
+```
+
+List the accepted terms, one to a line, in
+`.vale/config/vocabularies/Project/accept.txt`.
+
 ## Contents
 
 | Path                                          | Contents                                                              |
 | --------------------------------------------- | --------------------------------------------------------------------- |
-| `Plain/.vale.ini`                             | The settings that enable the style, the vocabulary, and the views.    |
+| `Plain/.vale.ini`                             | The settings that enable the style and the views.                     |
 | `Plain/styles/Plain`                          | The rules of the `Plain` style.                                       |
-| `Plain/styles/config/vocabularies/Plain`      | The accepted spellings of technical terms.                            |
 | `Plain/styles/config/views/ShellComments.yml` | A view that limits linting of shell scripts to their comments.        |
 | `Plain/styles/config/views/YAMLProse.yml`     | A view that limits linting of YAML files to their descriptive values. |
 
@@ -51,8 +71,7 @@ of its rules.
 
 ## Requirements
 
-Vale 3.25.0 or later, the first version that installs a vocabulary from a
-package. The package is tested with Vale 3.32.0.
+The package is tested with Vale 3.32.0.
 
 ## Development
 
