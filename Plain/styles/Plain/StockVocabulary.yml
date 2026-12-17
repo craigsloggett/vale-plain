@@ -19,4 +19,5 @@ tokens:
   - streamlin(?:e|es|ed|ing)
   - tapestry
   - testament
-  - underscor(?:e|es|ed|ing)
+  - underscor(?:ed|ing)
+  - underscores?(?= (?:a|an|both|how|its|just|our|that|the|their|these|this|those|why)\b)
