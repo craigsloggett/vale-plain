@@ -1,0 +1,8 @@
+# Local artifacts
+.local/
+
+# Synced Vale packages
+.vale/
+
+# Built package
+Plain.zip
